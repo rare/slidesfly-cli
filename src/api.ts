@@ -72,7 +72,7 @@ interface ApiFailure {
 type ApiResponse<T> = ApiSuccess<T> | ApiFailure;
 
 function getDefaultBaseUrl(): string {
-  return process.env.SLIDEFLY_API_URL ?? 'https://slidesfly.com';
+  return process.env.SLIDESFLY_API_URL ?? 'https://slidesfly.com';
 }
 
 async function parseApiResponse<T>(response: Response): Promise<T> {

@@ -23,9 +23,9 @@ describe.sequential('runVisibility', () => {
   let exitCode: number | undefined;
 
   beforeEach(async () => {
-    tempDir = await mkdtemp(join(tmpdir(), 'slidefly-visibility-'));
+    tempDir = await mkdtemp(join(tmpdir(), 'slidesfly-visibility-'));
     configPath = join(tempDir, 'config.json');
-    vi.stubEnv('SLIDEFLY_CONFIG_PATH', configPath);
+    vi.stubEnv('SLIDESFLY_CONFIG_PATH', configPath);
     await writeFile(configPath, '{"anon_decks":[]}\n', 'utf8');
 
     stdout = [];
@@ -76,7 +76,7 @@ describe.sequential('runVisibility', () => {
             'ANONYMOUS_LIMITED',
             'Anonymous decks cannot change visibility',
             undefined,
-            'slidefly login',
+            'slidesfly login',
           ),
         ),
       claimBatch: vi.fn(),
@@ -116,7 +116,7 @@ describe.sequential('runVisibility', () => {
     expect(parsed.error).toEqual({
       code: 'ANONYMOUS_LIMITED',
       message: 'Anonymous decks cannot change visibility',
-      hint: 'slidefly login',
+      hint: 'slidesfly login',
     });
   });
 

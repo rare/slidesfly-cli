@@ -16,16 +16,16 @@ const sampleEntry: AnonDeckEntry = {
 describe.sequential('runList', () => {
   let tempDir: string;
   let configPath: string;
-  const originalConfigEnv = process.env.SLIDEFLY_CONFIG_PATH;
+  const originalConfigEnv = process.env.SLIDESFLY_CONFIG_PATH;
   let stdout: string[];
   const originalWrite = process.stdout.write;
   const originalIsTTY = process.stdout.isTTY;
   let exitCode: number | undefined;
 
   beforeEach(async () => {
-    tempDir = await mkdtemp(join(tmpdir(), 'slidefly-list-'));
+    tempDir = await mkdtemp(join(tmpdir(), 'slidesfly-list-'));
     configPath = join(tempDir, 'config.json');
-    vi.stubEnv('SLIDEFLY_CONFIG_PATH', configPath);
+    vi.stubEnv('SLIDESFLY_CONFIG_PATH', configPath);
 
     stdout = [];
     exitCode = undefined;

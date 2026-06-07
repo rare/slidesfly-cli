@@ -4,7 +4,7 @@ import { createApiClient } from '../api.js';
 import { codeChallengeS256, generateCodeVerifier } from './pkce.js';
 
 function getDefaultBaseUrl(): string {
-  return process.env.SLIDEFLY_API_URL ?? 'https://slidesfly.com';
+  return process.env.SLIDESFLY_API_URL ?? 'https://slidesfly.com';
 }
 
 export function printVerificationUrl(baseUrl: string, state: string): void {

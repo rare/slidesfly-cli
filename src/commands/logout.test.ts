@@ -22,9 +22,9 @@ describe.sequential('runLogout', () => {
   };
 
   beforeEach(async () => {
-    tempDir = await mkdtemp(join(tmpdir(), 'slidefly-logout-'));
+    tempDir = await mkdtemp(join(tmpdir(), 'slidesfly-logout-'));
     configPath = join(tempDir, 'config.json');
-    vi.stubEnv('SLIDEFLY_CONFIG_PATH', configPath);
+    vi.stubEnv('SLIDESFLY_CONFIG_PATH', configPath);
     await writeFile(configPath, '{"anon_decks":[]}\n', 'utf8');
 
     stdout = [];

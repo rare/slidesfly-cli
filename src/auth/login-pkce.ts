@@ -17,7 +17,7 @@ export interface RunPkceLoginOptions {
 }
 
 function getDefaultBaseUrl(): string {
-  return process.env.SLIDEFLY_API_URL ?? 'https://slidesfly.com';
+  return process.env.SLIDESFLY_API_URL ?? 'https://slidesfly.com';
 }
 
 async function defaultOpenBrowser(url: string): Promise<void> {

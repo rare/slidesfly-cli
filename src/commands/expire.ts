@@ -76,7 +76,7 @@ export async function runExpire(
       {
         code: 'AUTH_REQUIRED',
         message: 'API key required to set deck expiry',
-        hint: 'Run `slidefly login` or `slidefly login --api-key YOUR_KEY`',
+        hint: 'Run `slidesfly login` or `slidesfly login --api-key YOUR_KEY`',
       },
       { json: options.json },
     );

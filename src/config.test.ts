@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   type AnonDeckEntry,
-  type SlideflyConfig,
+  type SlidesflyConfig,
   addAnonDeck,
   clearApiKey,
   findAnonDeck,
@@ -24,46 +24,46 @@ const sampleEntry: AnonDeckEntry = {
 };
 
 describe('getConfigPath', () => {
-  const originalEnv = process.env.SLIDEFLY_CONFIG_PATH;
+  const originalEnv = process.env.SLIDESFLY_CONFIG_PATH;
 
   afterEach(() => {
     if (originalEnv === undefined) {
       // biome-ignore lint/performance/noDelete: must truly unset; `= undefined` coerces to string "undefined"
-      delete process.env.SLIDEFLY_CONFIG_PATH;
+      delete process.env.SLIDESFLY_CONFIG_PATH;
     } else {
-      process.env.SLIDEFLY_CONFIG_PATH = originalEnv;
+      process.env.SLIDESFLY_CONFIG_PATH = originalEnv;
     }
   });
 
-  it('returns SLIDEFLY_CONFIG_PATH when set', () => {
-    process.env.SLIDEFLY_CONFIG_PATH = '/tmp/test-config.json';
+  it('returns SLIDESFLY_CONFIG_PATH when set', () => {
+    process.env.SLIDESFLY_CONFIG_PATH = '/tmp/test-config.json';
     expect(getConfigPath()).toBe('/tmp/test-config.json');
   });
 
-  it('defaults to ~/.slidefly/config.json when env unset', () => {
+  it('defaults to ~/.slidesfly/config.json when env unset', () => {
     // biome-ignore lint/performance/noDelete: must truly unset; `= undefined` coerces to string "undefined"
-    delete process.env.SLIDEFLY_CONFIG_PATH;
-    expect(getConfigPath()).toMatch(/\.slidefly[/\\]config\.json$/);
+    delete process.env.SLIDESFLY_CONFIG_PATH;
+    expect(getConfigPath()).toMatch(/\.slidesfly[/\\]config\.json$/);
   });
 });
 
 describe('loadConfig / saveConfig', () => {
   let tempDir: string;
   let configPath: string;
-  const originalEnv = process.env.SLIDEFLY_CONFIG_PATH;
+  const originalEnv = process.env.SLIDESFLY_CONFIG_PATH;
 
   beforeEach(async () => {
-    tempDir = await mkdtemp(join(tmpdir(), 'slidefly-config-'));
+    tempDir = await mkdtemp(join(tmpdir(), 'slidesfly-config-'));
     configPath = join(tempDir, 'config.json');
-    process.env.SLIDEFLY_CONFIG_PATH = configPath;
+    process.env.SLIDESFLY_CONFIG_PATH = configPath;
   });
 
   afterEach(async () => {
     if (originalEnv === undefined) {
       // biome-ignore lint/performance/noDelete: must truly unset; `= undefined` coerces to string "undefined"
-      delete process.env.SLIDEFLY_CONFIG_PATH;
+      delete process.env.SLIDESFLY_CONFIG_PATH;
     } else {
-      process.env.SLIDEFLY_CONFIG_PATH = originalEnv;
+      process.env.SLIDESFLY_CONFIG_PATH = originalEnv;
     }
     await rm(tempDir, { recursive: true, force: true });
   });
@@ -79,7 +79,7 @@ describe('loadConfig / saveConfig', () => {
   });
 
   it('persists config and sets mode 0o600', async () => {
-    const config: SlideflyConfig = {
+    const config: SlidesflyConfig = {
       api_key: 'sk_test',
       anon_decks: [sampleEntry],
     };
@@ -99,20 +99,20 @@ describe('loadConfig / saveConfig', () => {
 describe('anon deck helpers', () => {
   let tempDir: string;
   let configPath: string;
-  const originalEnv = process.env.SLIDEFLY_CONFIG_PATH;
+  const originalEnv = process.env.SLIDESFLY_CONFIG_PATH;
 
   beforeEach(async () => {
-    tempDir = await mkdtemp(join(tmpdir(), 'slidefly-config-'));
+    tempDir = await mkdtemp(join(tmpdir(), 'slidesfly-config-'));
     configPath = join(tempDir, 'config.json');
-    process.env.SLIDEFLY_CONFIG_PATH = configPath;
+    process.env.SLIDESFLY_CONFIG_PATH = configPath;
   });
 
   afterEach(async () => {
     if (originalEnv === undefined) {
       // biome-ignore lint/performance/noDelete: must truly unset; `= undefined` coerces to string "undefined"
-      delete process.env.SLIDEFLY_CONFIG_PATH;
+      delete process.env.SLIDESFLY_CONFIG_PATH;
     } else {
-      process.env.SLIDEFLY_CONFIG_PATH = originalEnv;
+      process.env.SLIDESFLY_CONFIG_PATH = originalEnv;
     }
     await rm(tempDir, { recursive: true, force: true });
   });
@@ -138,7 +138,7 @@ describe('anon deck helpers', () => {
   });
 
   it('findAnonDeck returns matching entry', () => {
-    const config: SlideflyConfig = { anon_decks: [sampleEntry] };
+    const config: SlidesflyConfig = { anon_decks: [sampleEntry] };
     expect(findAnonDeck(config, sampleEntry.deck_id)).toEqual(sampleEntry);
     expect(findAnonDeck(config, 'missing')).toBeUndefined();
   });
@@ -147,20 +147,20 @@ describe('anon deck helpers', () => {
 describe('api key helpers', () => {
   let tempDir: string;
   let configPath: string;
-  const originalEnv = process.env.SLIDEFLY_CONFIG_PATH;
+  const originalEnv = process.env.SLIDESFLY_CONFIG_PATH;
 
   beforeEach(async () => {
-    tempDir = await mkdtemp(join(tmpdir(), 'slidefly-config-'));
+    tempDir = await mkdtemp(join(tmpdir(), 'slidesfly-config-'));
     configPath = join(tempDir, 'config.json');
-    process.env.SLIDEFLY_CONFIG_PATH = configPath;
+    process.env.SLIDESFLY_CONFIG_PATH = configPath;
   });
 
   afterEach(async () => {
     if (originalEnv === undefined) {
       // biome-ignore lint/performance/noDelete: must truly unset; `= undefined` coerces to string "undefined"
-      delete process.env.SLIDEFLY_CONFIG_PATH;
+      delete process.env.SLIDESFLY_CONFIG_PATH;
     } else {
-      process.env.SLIDEFLY_CONFIG_PATH = originalEnv;
+      process.env.SLIDESFLY_CONFIG_PATH = originalEnv;
     }
     await rm(tempDir, { recursive: true, force: true });
   });

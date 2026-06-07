@@ -11,8 +11,8 @@ describe('installSkill', () => {
   const originalHome = process.env.HOME;
 
   beforeEach(async () => {
-    tempHome = await mkdtemp(join(tmpdir(), 'slidefly-home-'));
-    tempCwd = await mkdtemp(join(tmpdir(), 'slidefly-cwd-'));
+    tempHome = await mkdtemp(join(tmpdir(), 'slidesfly-home-'));
+    tempCwd = await mkdtemp(join(tmpdir(), 'slidesfly-cwd-'));
     process.env.HOME = tempHome;
     await mkdir(join(tempHome, '.claude', 'skills'), { recursive: true });
     await mkdir(join(tempHome, '.cursor', 'rules'), { recursive: true });
@@ -29,8 +29,8 @@ describe('installSkill', () => {
     const result = await installSkill({ target: 'auto', home: tempHome });
 
     expect(result.installed).toEqual([
-      join(tempHome, '.claude', 'skills', 'slidefly', 'SKILL.md'),
-      join(tempHome, '.cursor', 'rules', 'slidefly.mdc'),
+      join(tempHome, '.claude', 'skills', 'slidesfly', 'SKILL.md'),
+      join(tempHome, '.cursor', 'rules', 'slidesfly.mdc'),
     ]);
 
     expect(result.installed).toHaveLength(2);
@@ -41,8 +41,8 @@ describe('installSkill', () => {
     }
 
     const claudeSkill = await readFile(claudePath, 'utf8');
-    expect(claudeSkill).toContain('name: slidefly');
-    expect(claudeSkill).toContain('<!-- slidefly-skill version: 0.1.0 -->');
+    expect(claudeSkill).toContain('name: slidesfly');
+    expect(claudeSkill).toContain('<!-- slidesfly-skill version: 0.1.0 -->');
 
     const cursorRule = await readFile(cursorPath, 'utf8');
     expect(cursorRule).toContain('alwaysApply: false');
@@ -57,12 +57,12 @@ describe('installSkill', () => {
       cwd: tempCwd,
     });
 
-    expect(result.installed).toEqual([join(tempCwd, '.cursor', 'rules', 'slidefly.mdc')]);
+    expect(result.installed).toEqual([join(tempCwd, '.cursor', 'rules', 'slidesfly.mdc')]);
   });
 
   it('errors when an existing file was modified without force', async () => {
-    const claudePath = join(tempHome, '.claude', 'skills', 'slidefly', 'SKILL.md');
-    await mkdir(join(tempHome, '.claude', 'skills', 'slidefly'), { recursive: true });
+    const claudePath = join(tempHome, '.claude', 'skills', 'slidesfly', 'SKILL.md');
+    await mkdir(join(tempHome, '.claude', 'skills', 'slidesfly'), { recursive: true });
     await writeFile(claudePath, '# customized skill', 'utf8');
 
     vi.spyOn(process, 'exit').mockImplementation(((code?: number) => {
@@ -75,8 +75,8 @@ describe('installSkill', () => {
   });
 
   it('overwrites modified files with --force', async () => {
-    const claudePath = join(tempHome, '.claude', 'skills', 'slidefly', 'SKILL.md');
-    await mkdir(join(tempHome, '.claude', 'skills', 'slidefly'), { recursive: true });
+    const claudePath = join(tempHome, '.claude', 'skills', 'slidesfly', 'SKILL.md');
+    await mkdir(join(tempHome, '.claude', 'skills', 'slidesfly'), { recursive: true });
     await writeFile(claudePath, '# customized skill', 'utf8');
 
     const result = await installSkill({
@@ -91,13 +91,13 @@ describe('installSkill', () => {
       throw new Error('expected one install path');
     }
     const content = await readFile(installedPath, 'utf8');
-    expect(content).toContain('name: slidefly');
+    expect(content).toContain('name: slidesfly');
     expect(content).not.toBe('# customized skill');
   });
 
   it('loads skill content from --from-url', async () => {
     const customSkill = `---
-name: slidefly
+name: slidesfly
 description: Custom fetched skill
 version: 0.1.0
 license: MIT

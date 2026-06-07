@@ -8,7 +8,7 @@ describe('getSkillInstallStatus', () => {
   let tempHome: string;
 
   beforeEach(async () => {
-    tempHome = await mkdtemp(join(tmpdir(), 'slidefly-skill-status-'));
+    tempHome = await mkdtemp(join(tmpdir(), 'slidesfly-skill-status-'));
   });
 
   afterEach(async () => {
@@ -22,11 +22,11 @@ describe('getSkillInstallStatus', () => {
   });
 
   it('detects installed Claude skill version', async () => {
-    const skillDir = join(tempHome, '.claude', 'skills', 'slidefly');
+    const skillDir = join(tempHome, '.claude', 'skills', 'slidesfly');
     await mkdir(skillDir, { recursive: true });
     await writeFile(
       join(skillDir, 'SKILL.md'),
-      '---\nname: slidefly\nversion: 0.0.9\n---\n# body\n',
+      '---\nname: slidesfly\nversion: 0.0.9\n---\n# body\n',
       'utf8',
     );
 

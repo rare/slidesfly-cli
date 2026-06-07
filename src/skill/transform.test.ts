@@ -10,9 +10,9 @@ const canonicalSkill = readFileSync(join(repoRoot, 'assets/SKILL.md'), 'utf8');
 describe('parseSkillMarkdown', () => {
   it('extracts frontmatter keys and body', () => {
     const parsed = parseSkillMarkdown(canonicalSkill);
-    expect(parsed.frontmatter.name).toBe('slidefly');
+    expect(parsed.frontmatter.name).toBe('slidesfly');
     expect(parsed.frontmatter.version).toBe('0.1.0');
-    expect(parsed.body).toContain('# Slidefly Skill');
+    expect(parsed.body).toContain('# Slidesfly Skill');
   });
 });
 
@@ -28,10 +28,10 @@ describe('transformSkillForRuntime', () => {
   it('keeps Claude-native YAML frontmatter', () => {
     const output = transformSkillForRuntime(canonicalSkill, 'claude-code');
     expect(output.startsWith('---\n')).toBe(true);
-    expect(output).toContain('name: slidefly');
+    expect(output).toContain('name: slidesfly');
     expect(output).toContain('version: 0.1.0');
     expect(output).toContain('license: MIT');
-    expect(output).toContain('# Slidefly Skill');
+    expect(output).toContain('# Slidesfly Skill');
     expect(output).not.toContain('alwaysApply');
   });
 
@@ -40,7 +40,7 @@ describe('transformSkillForRuntime', () => {
     expect(output).toContain('alwaysApply: false');
     expect(output).toContain("globs: ['**/*.html', '**/*.htm']");
     expect(output).toContain('description: |');
-    expect(output).toContain('# Slidefly Skill');
-    expect(output).not.toContain('name: slidefly');
+    expect(output).toContain('# Slidesfly Skill');
+    expect(output).not.toContain('name: slidesfly');
   });
 });

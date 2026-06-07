@@ -37,7 +37,7 @@ async function assertPublishFile(filePath: string, owned: boolean, json?: boolea
       {
         code: 'INVALID_FILE',
         message: 'Multi-file (.zip) publish requires login (Pro plan)',
-        hint: 'Run `slidefly login` first, then publish the zip.',
+        hint: 'Run `slidesfly login` first, then publish the zip.',
       },
       { json },
     );
@@ -75,7 +75,7 @@ export async function runPublish(
           {
             code: 'AUTH_REQUIRED',
             message: 'API key required to update owned deck',
-            hint: 'Run `slidefly login` or `slidefly login --api-key YOUR_KEY`',
+            hint: 'Run `slidesfly login` or `slidesfly login --api-key YOUR_KEY`',
           },
           { json: options.json },
         );

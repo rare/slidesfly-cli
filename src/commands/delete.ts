@@ -45,7 +45,7 @@ export async function runDelete(
       {
         code: 'AUTH_REQUIRED',
         message: 'API key required to delete owned deck',
-        hint: 'Run `slidefly login` or `slidefly login --api-key YOUR_KEY`',
+        hint: 'Run `slidesfly login` or `slidesfly login --api-key YOUR_KEY`',
       },
       { json: options.json },
     );

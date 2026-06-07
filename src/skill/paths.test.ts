@@ -7,11 +7,11 @@ describe('getSkillInstallTargets', () => {
     expect(targets).toEqual([
       {
         runtime: 'claude-code',
-        path: '/home/test/.claude/skills/slidefly/SKILL.md',
+        path: '/home/test/.claude/skills/slidesfly/SKILL.md',
       },
       {
         runtime: 'cursor',
-        path: '/home/test/.cursor/rules/slidefly.mdc',
+        path: '/home/test/.cursor/rules/slidesfly.mdc',
       },
     ]);
   });
@@ -25,7 +25,7 @@ describe('getSkillInstallTargets', () => {
     expect(targets).toEqual([
       {
         runtime: 'cursor',
-        path: '/proj/app/.cursor/rules/slidefly.mdc',
+        path: '/proj/app/.cursor/rules/slidesfly.mdc',
       },
     ]);
   });

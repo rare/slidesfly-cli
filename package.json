@@ -1,7 +1,7 @@
 {
-  "name": "@slidefly/cli",
+  "name": "@slidesfly/cli",
   "version": "0.1.0",
-  "description": "Publish HTML slide decks to Slidefly from the terminal or an AI agent.",
+  "description": "Publish HTML slide decks to Slidesfly from the terminal or an AI agent.",
   "license": "MIT",
   "type": "module",
   "homepage": "https://slidesfly.com",
@@ -12,10 +12,10 @@
   "bugs": {
     "url": "https://github.com/rare/slidesfly-cli/issues"
   },
-  "keywords": ["slidefly", "slides", "html", "cli", "agent", "publishing"],
+  "keywords": ["slidesfly", "slides", "html", "cli", "agent", "publishing"],
   "files": ["dist", "assets"],
   "bin": {
-    "slidefly": "./dist/index.js"
+    "slidesfly": "./dist/index.js"
   },
   "engines": {
     "node": ">=22.0.0"

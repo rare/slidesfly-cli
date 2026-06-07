@@ -5,7 +5,7 @@ export function hashContent(content: string): string {
 }
 
 export function appendVersionStamp(content: string, version: string): string {
-  const stamp = `<!-- slidefly-skill version: ${version} -->`;
+  const stamp = `<!-- slidesfly-skill version: ${version} -->`;
   if (content.includes(stamp)) {
     return content;
   }

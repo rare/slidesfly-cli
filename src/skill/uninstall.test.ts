@@ -11,14 +11,14 @@ describe('uninstallSkill', () => {
   let tempCwd: string;
   let configPath: string;
   const originalHome = process.env.HOME;
-  const originalConfigEnv = process.env.SLIDEFLY_CONFIG_PATH;
+  const originalConfigEnv = process.env.SLIDESFLY_CONFIG_PATH;
 
   beforeEach(async () => {
-    tempHome = await mkdtemp(join(tmpdir(), 'slidefly-uninstall-home-'));
-    tempCwd = await mkdtemp(join(tmpdir(), 'slidefly-uninstall-cwd-'));
-    configPath = join(tempHome, '.slidefly', 'config.json');
+    tempHome = await mkdtemp(join(tmpdir(), 'slidesfly-uninstall-home-'));
+    tempCwd = await mkdtemp(join(tmpdir(), 'slidesfly-uninstall-cwd-'));
+    configPath = join(tempHome, '.slidesfly', 'config.json');
     process.env.HOME = tempHome;
-    process.env.SLIDEFLY_CONFIG_PATH = configPath;
+    process.env.SLIDESFLY_CONFIG_PATH = configPath;
 
     await mkdir(join(tempHome, '.claude', 'skills'), { recursive: true });
     await mkdir(join(tempHome, '.cursor', 'rules'), { recursive: true });
@@ -48,9 +48,9 @@ describe('uninstallSkill', () => {
   afterEach(async () => {
     process.env.HOME = originalHome;
     if (originalConfigEnv === undefined) {
-      process.env.SLIDEFLY_CONFIG_PATH = undefined;
+      process.env.SLIDESFLY_CONFIG_PATH = undefined;
     } else {
-      process.env.SLIDEFLY_CONFIG_PATH = originalConfigEnv;
+      process.env.SLIDESFLY_CONFIG_PATH = originalConfigEnv;
     }
     await rm(tempHome, { recursive: true, force: true });
     await rm(tempCwd, { recursive: true, force: true });
@@ -61,9 +61,9 @@ describe('uninstallSkill', () => {
 
     expect(result.removed).toEqual(
       expect.arrayContaining([
-        join(tempHome, '.claude', 'skills', 'slidefly', 'SKILL.md'),
-        join(tempHome, '.cursor', 'rules', 'slidefly.mdc'),
-        join(tempCwd, '.cursor', 'rules', 'slidefly.mdc'),
+        join(tempHome, '.claude', 'skills', 'slidesfly', 'SKILL.md'),
+        join(tempHome, '.cursor', 'rules', 'slidesfly.mdc'),
+        join(tempCwd, '.cursor', 'rules', 'slidesfly.mdc'),
       ]),
     );
 

@@ -32,18 +32,18 @@ export function getSkillInstallTargets(options: SkillPathsOptions = {}): SkillIn
   if (scope === 'user') {
     targets.push({
       runtime: 'claude-code',
-      path: join(home, '.claude', 'skills', 'slidefly', 'SKILL.md'),
+      path: join(home, '.claude', 'skills', 'slidesfly', 'SKILL.md'),
     });
     targets.push({
       runtime: 'cursor',
-      path: join(home, '.cursor', 'rules', 'slidefly.mdc'),
+      path: join(home, '.cursor', 'rules', 'slidesfly.mdc'),
     });
     return targets;
   }
 
   targets.push({
     runtime: 'cursor',
-    path: join(cwd, '.cursor', 'rules', 'slidefly.mdc'),
+    path: join(cwd, '.cursor', 'rules', 'slidesfly.mdc'),
   });
   return targets;
 }

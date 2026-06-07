@@ -14,7 +14,7 @@ describe('runInstall', () => {
   let exitCode: number | undefined;
 
   beforeEach(async () => {
-    tempHome = await mkdtemp(join(tmpdir(), 'slidefly-install-cmd-'));
+    tempHome = await mkdtemp(join(tmpdir(), 'slidesfly-install-cmd-'));
     process.env.HOME = tempHome;
     await mkdir(join(tempHome, '.claude', 'skills'), { recursive: true });
     await mkdir(join(tempHome, '.cursor', 'rules'), { recursive: true });
@@ -54,6 +54,6 @@ describe('runInstall', () => {
     expect(parsed.data.installed[0]).toContain('SKILL.md');
 
     const content = await readFile(parsed.data.installed[0], 'utf8');
-    expect(content).toContain('name: slidefly');
+    expect(content).toContain('name: slidesfly');
   });
 });

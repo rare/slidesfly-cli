@@ -129,7 +129,7 @@ describe('printError', () => {
     printError({
       code: 'QUOTA_EXCEEDED',
       message: 'Daily anonymous publish limit reached',
-      hint: 'slidefly login',
+      hint: 'slidesfly login',
     });
 
     const parsed = JSON.parse(stdout.join('')) as CliJsonOutput;
@@ -138,7 +138,7 @@ describe('printError', () => {
       expect(parsed.error).toEqual({
         code: 'QUOTA_EXCEEDED',
         message: 'Daily anonymous publish limit reached',
-        hint: 'slidefly login',
+        hint: 'slidesfly login',
       });
     }
   });
@@ -149,13 +149,13 @@ describe('printError', () => {
     printError({
       code: 'QUOTA_EXCEEDED',
       message: 'Daily anonymous publish limit reached',
-      hint: 'slidefly login',
+      hint: 'slidesfly login',
     });
 
     const output = stdout.join('');
     expect(output).toContain('QUOTA_EXCEEDED');
     expect(output).toContain('Daily anonymous publish limit reached');
-    expect(output).toContain('slidefly login');
+    expect(output).toContain('slidesfly login');
   });
 });
 

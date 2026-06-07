@@ -30,8 +30,8 @@ function readVersion(): string {
 
 const program = new Command();
 program
-  .name('slidefly')
-  .description('Publish HTML decks to Slidefly')
+  .name('slidesfly')
+  .description('Publish HTML decks to Slidesfly')
   .version(readVersion())
   .option('--api-key <key>', 'API key override')
   .hook('preAction', async (thisCommand) => {
@@ -43,7 +43,7 @@ program
 
 program
   .command('install')
-  .description('Install Slidefly agent skill for Claude Code and Cursor')
+  .description('Install Slidesfly agent skill for Claude Code and Cursor')
   .option('--target <target>', 'auto, claude-code, cursor, or all', 'auto')
   .option('--scope <scope>', 'user or project', 'user')
   .option('--force', 'Overwrite modified skill files')
@@ -203,7 +203,7 @@ program
 
 program
   .command('uninstall')
-  .description('Remove installed Slidefly agent skill files')
+  .description('Remove installed Slidesfly agent skill files')
   .option('--scope <scope>', 'user, project, or omit for both')
   .option('--json', 'Output JSON')
   .action(async (options: { scope?: string; json?: boolean }) => {

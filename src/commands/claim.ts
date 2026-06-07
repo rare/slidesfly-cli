@@ -23,7 +23,7 @@ export async function runClaim(
       {
         code: 'AUTH_REQUIRED',
         message: 'API key required to claim decks',
-        hint: 'Run `slidefly login` or `slidefly login --api-key YOUR_KEY`',
+        hint: 'Run `slidesfly login` or `slidesfly login --api-key YOUR_KEY`',
       },
       { json: options.json },
     );

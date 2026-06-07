@@ -1,18 +1,18 @@
-# Slidefly CLI
+# Slidesfly CLI
 
-[![npm version](https://img.shields.io/npm/v/@slidefly/cli.svg)](https://www.npmjs.com/package/@slidefly/cli)
+[![npm version](https://img.shields.io/npm/v/@slidesfly/cli.svg)](https://www.npmjs.com/package/@slidesfly/cli)
 [![CI](https://github.com/rare/slidesfly-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/rare/slidesfly-cli/actions/workflows/ci.yml)
-[![license](https://img.shields.io/npm/l/@slidefly/cli.svg)](./LICENSE)
+[![license](https://img.shields.io/npm/l/@slidesfly/cli.svg)](./LICENSE)
 
-Publish a local HTML slide deck to [Slidefly](https://slidesfly.com) and get a shareable link on `slidesfly.xyz` — from your terminal or an AI agent.
+Publish a local HTML slide deck to [Slidesfly](https://slidesfly.com) and get a shareable link on `slidesfly.xyz` — from your terminal or an AI agent.
 
-Slidefly turns a single self-contained HTML file into a hosted, shareable deck URL with a built-in reader (keyboard nav, fullscreen, mobile). It's designed to be **agent-native**: install it as a skill for Cursor, Claude Code, or Codex and let your agent publish decks for you.
+Slidesfly turns a single self-contained HTML file into a hosted, shareable deck URL with a built-in reader (keyboard nav, fullscreen, mobile). It's designed to be **agent-native**: install it as a skill for Cursor, Claude Code, or Codex and let your agent publish decks for you.
 
 ## Quick start
 
 ```bash
 # Publish an HTML deck anonymously (no account needed)
-npx -y @slidefly/cli@latest publish ./deck.html
+npx -y @slidesfly/cli@latest publish ./deck.html
 ```
 
 This prints a public reader URL. Decks published anonymously are stored locally so you can `list`, `open`, or `claim` them to an account later.
@@ -20,9 +20,9 @@ This prints a public reader URL. Decks published anonymously are stored locally 
 ## Install
 
 ```bash
-npm install -g @slidefly/cli
+npm install -g @slidesfly/cli
 # or run on demand
-npx @slidefly/cli <command>
+npx @slidesfly/cli <command>
 ```
 
 Requires Node.js >= 22.
@@ -32,7 +32,7 @@ Requires Node.js >= 22.
 Let Cursor / Claude Code / Codex publish decks for you:
 
 ```bash
-npx -y @slidefly/cli@latest install --target auto
+npx -y @slidesfly/cli@latest install --target auto
 ```
 
 | Agent | Where it installs |
@@ -46,28 +46,28 @@ Useful flags: `--target <auto\|claude-code\|cursor\|all>`, `--scope <user\|proje
 ## Commands
 
 ```
-slidefly publish <file>            Publish an HTML deck anonymously
-slidefly list                      List anonymous decks from local config
-slidefly open <deck_id>            Open a deck URL in the browser
-slidefly delete <deck_id>          Delete an anonymous deck
-slidefly visibility <id> <vis>     Change deck visibility
-slidefly login                     Log in via browser (PKCE) or store an API key
-slidefly logout                    Clear stored credentials
-slidefly claim <deck_id>           Claim an anonymous deck to your account
-slidefly install                   Install the Slidefly agent skill
-slidefly uninstall                 Remove the Slidefly agent skill
+slidesfly publish <file>            Publish an HTML deck anonymously
+slidesfly list                      List anonymous decks from local config
+slidesfly open <deck_id>            Open a deck URL in the browser
+slidesfly delete <deck_id>          Delete an anonymous deck
+slidesfly visibility <id> <vis>     Change deck visibility
+slidesfly login                     Log in via browser (PKCE) or store an API key
+slidesfly logout                    Clear stored credentials
+slidesfly claim <deck_id>           Claim an anonymous deck to your account
+slidesfly install                   Install the Slidesfly agent skill
+slidesfly uninstall                 Remove the Slidesfly agent skill
 
 # Pro plan
-slidefly expire <id> <when>        Set or clear deck link expiry
-slidefly password <id> <password>  Set or clear a deck password
-slidefly allowlist <id> <emails…>  Set or clear a deck email allowlist
+slidesfly expire <id> <when>        Set or clear deck link expiry
+slidesfly password <id> <password>  Set or clear a deck password
+slidesfly allowlist <id> <emails…>  Set or clear a deck email allowlist
 ```
 
-Add `--json` to most commands for machine-readable output. Run `slidefly <command> --help` for details.
+Add `--json` to most commands for machine-readable output. Run `slidesfly <command> --help` for details.
 
 ## Configuration
 
-- `SLIDEFLY_API_URL` — override the API base URL (defaults to `https://slidesfly.com`).
+- `SLIDESFLY_API_URL` — override the API base URL (defaults to `https://slidesfly.com`).
 - `--api-key <key>` — provide an API key for the current invocation.
 
 ## Development

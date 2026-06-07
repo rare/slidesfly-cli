@@ -34,17 +34,17 @@ describe.sequential('runPublish', () => {
   let tempDir: string;
   let htmlPath: string;
   let configPath: string;
-  const originalConfigEnv = process.env.SLIDEFLY_CONFIG_PATH;
+  const originalConfigEnv = process.env.SLIDESFLY_CONFIG_PATH;
   let stdout: string[];
   const originalWrite = process.stdout.write;
   const originalIsTTY = process.stdout.isTTY;
   let exitCode: number | undefined;
 
   beforeEach(async () => {
-    tempDir = await mkdtemp(join(tmpdir(), 'slidefly-publish-'));
+    tempDir = await mkdtemp(join(tmpdir(), 'slidesfly-publish-'));
     htmlPath = join(tempDir, 'deck.html');
     configPath = join(tempDir, 'config.json');
-    vi.stubEnv('SLIDEFLY_CONFIG_PATH', configPath);
+    vi.stubEnv('SLIDESFLY_CONFIG_PATH', configPath);
     await writeFile(htmlPath, '<!DOCTYPE html><html></html>', 'utf8');
 
     stdout = [];
@@ -203,7 +203,7 @@ describe.sequential('runPublish', () => {
             'QUOTA_EXCEEDED',
             'Daily anonymous publish limit reached',
             undefined,
-            'slidefly login',
+            'slidesfly login',
           ),
         ),
     });
@@ -215,7 +215,7 @@ describe.sequential('runPublish', () => {
     expect(parsed.error).toEqual({
       code: 'QUOTA_EXCEEDED',
       message: 'Daily anonymous publish limit reached',
-      hint: 'slidefly login',
+      hint: 'slidesfly login',
     });
   });
 

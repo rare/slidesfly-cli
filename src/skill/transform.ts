@@ -106,7 +106,7 @@ export function transformSkillForRuntime(content: string, runtime: SkillRuntime)
     const license = parseSkillMarkdown(content).frontmatter.license ?? 'MIT';
     return [
       '---',
-      'name: slidefly',
+      'name: slidesfly',
       `description: ${yamlQuote(description)}`,
       `version: ${version}`,
       `license: ${license}`,

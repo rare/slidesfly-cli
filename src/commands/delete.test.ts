@@ -23,9 +23,9 @@ describe.sequential('runDelete', () => {
   let exitCode: number | undefined;
 
   beforeEach(async () => {
-    tempDir = await mkdtemp(join(tmpdir(), 'slidefly-delete-'));
+    tempDir = await mkdtemp(join(tmpdir(), 'slidesfly-delete-'));
     configPath = join(tempDir, 'config.json');
-    vi.stubEnv('SLIDEFLY_CONFIG_PATH', configPath);
+    vi.stubEnv('SLIDESFLY_CONFIG_PATH', configPath);
     await writeFile(configPath, '{"anon_decks":[]}\n', 'utf8');
 
     stdout = [];
@@ -127,7 +127,7 @@ describe.sequential('runDelete', () => {
       deleteAnon: vi
         .fn()
         .mockRejectedValue(
-          new ApiError('FORBIDDEN', 'Invalid claim token', undefined, 'slidefly login'),
+          new ApiError('FORBIDDEN', 'Invalid claim token', undefined, 'slidesfly login'),
         ),
     });
 

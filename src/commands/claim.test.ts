@@ -31,9 +31,9 @@ describe.sequential('runClaim', () => {
   let exitCode: number | undefined;
 
   beforeEach(async () => {
-    tempDir = await mkdtemp(join(tmpdir(), 'slidefly-claim-'));
+    tempDir = await mkdtemp(join(tmpdir(), 'slidesfly-claim-'));
     configPath = join(tempDir, 'config.json');
-    vi.stubEnv('SLIDEFLY_CONFIG_PATH', configPath);
+    vi.stubEnv('SLIDESFLY_CONFIG_PATH', configPath);
     await writeFile(configPath, '{"anon_decks":[]}\n', 'utf8');
 
     stdout = [];

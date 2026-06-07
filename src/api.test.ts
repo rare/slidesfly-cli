@@ -139,7 +139,7 @@ describe('createApiClient', () => {
           error: {
             code: 'ANONYMOUS_LIMITED',
             message: 'Anonymous decks cannot change visibility',
-            hint: 'slidefly login',
+            hint: 'slidesfly login',
           },
         }),
         { status: 403, headers: { 'Content-Type': 'application/json' } },
@@ -152,7 +152,7 @@ describe('createApiClient', () => {
       client.visibilityAnon('deck12345678901234567890', 'secret-token', 'public'),
     ).rejects.toMatchObject({
       code: 'ANONYMOUS_LIMITED',
-      hint: 'slidefly login',
+      hint: 'slidesfly login',
     });
   });
 
@@ -400,9 +400,9 @@ describe('createApiClient', () => {
     expect(JSON.parse(String(init.body))).toEqual({ visibility: 'public' });
   });
 
-  it('defaults baseUrl to SLIDEFLY_API_URL or https://slidesfly.com', async () => {
-    const originalEnv = process.env.SLIDEFLY_API_URL;
-    process.env.SLIDEFLY_API_URL = 'http://localhost:3000';
+  it('defaults baseUrl to SLIDESFLY_API_URL or https://slidesfly.com', async () => {
+    const originalEnv = process.env.SLIDESFLY_API_URL;
+    process.env.SLIDESFLY_API_URL = 'http://localhost:3000';
 
     fetchMock.mockResolvedValue(
       new Response(JSON.stringify({ ok: true, data: { deleted: true } }), {
@@ -419,9 +419,9 @@ describe('createApiClient', () => {
 
     if (originalEnv === undefined) {
       // biome-ignore lint/performance/noDelete: must truly unset; `= undefined` coerces to string "undefined"
-      delete process.env.SLIDEFLY_API_URL;
+      delete process.env.SLIDESFLY_API_URL;
     } else {
-      process.env.SLIDEFLY_API_URL = originalEnv;
+      process.env.SLIDESFLY_API_URL = originalEnv;
     }
   });
 });

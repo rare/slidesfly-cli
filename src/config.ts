@@ -10,22 +10,22 @@ export interface AnonDeckEntry {
   created_at: string;
 }
 
-export interface SlideflyConfig {
+export interface SlidesflyConfig {
   api_key?: string;
   anon_decks: AnonDeckEntry[];
 }
 
-const DEFAULT_CONFIG: SlideflyConfig = { anon_decks: [] };
+const DEFAULT_CONFIG: SlidesflyConfig = { anon_decks: [] };
 
 export function getConfigPath(): string {
-  return process.env.SLIDEFLY_CONFIG_PATH ?? join(homedir(), '.slidefly', 'config.json');
+  return process.env.SLIDESFLY_CONFIG_PATH ?? join(homedir(), '.slidesfly', 'config.json');
 }
 
-export async function loadConfig(): Promise<SlideflyConfig> {
+export async function loadConfig(): Promise<SlidesflyConfig> {
   const path = getConfigPath();
   try {
     const raw = await readFile(path, 'utf8');
-    return JSON.parse(raw) as SlideflyConfig;
+    return JSON.parse(raw) as SlidesflyConfig;
   } catch (err) {
     if (err instanceof Error && 'code' in err && err.code === 'ENOENT') {
       return { ...DEFAULT_CONFIG };
@@ -34,7 +34,7 @@ export async function loadConfig(): Promise<SlideflyConfig> {
   }
 }
 
-export async function saveConfig(config: SlideflyConfig): Promise<void> {
+export async function saveConfig(config: SlidesflyConfig): Promise<void> {
   const path = getConfigPath();
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, `${JSON.stringify(config, null, 2)}\n`, { mode: 0o600 });
@@ -58,7 +58,7 @@ export async function removeAnonDeck(deckId: string): Promise<boolean> {
   return true;
 }
 
-export function findAnonDeck(config: SlideflyConfig, deckId: string): AnonDeckEntry | undefined {
+export function findAnonDeck(config: SlidesflyConfig, deckId: string): AnonDeckEntry | undefined {
   return config.anon_decks.find((d) => d.deck_id === deckId);
 }
 

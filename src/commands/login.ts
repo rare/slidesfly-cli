@@ -68,7 +68,7 @@ export async function runLogin(options: LoginOptions, deps: LoginDeps = {}): Pro
         {
           code: 'LOGIN_TIMEOUT',
           message: 'Browser login timed out waiting for authorization',
-          hint: 'Try again, or use `slidefly login --api-key YOUR_KEY`',
+          hint: 'Try again, or use `slidesfly login --api-key YOUR_KEY`',
         },
         { json: options.json },
       );
@@ -79,7 +79,7 @@ export async function runLogin(options: LoginOptions, deps: LoginDeps = {}): Pro
         {
           code: 'LOGIN_FAILED',
           message: 'Browser login failed due to invalid callback state',
-          hint: 'Try `slidefly login` again',
+          hint: 'Try `slidesfly login` again',
         },
         { json: options.json },
       );

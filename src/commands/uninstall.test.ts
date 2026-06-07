@@ -12,13 +12,13 @@ describe('runUninstall', () => {
   const originalWrite = process.stdout.write;
   const originalIsTTY = process.stdout.isTTY;
   const originalHome = process.env.HOME;
-  const originalConfigEnv = process.env.SLIDEFLY_CONFIG_PATH;
+  const originalConfigEnv = process.env.SLIDESFLY_CONFIG_PATH;
   let exitCode: number | undefined;
 
   beforeEach(async () => {
-    tempHome = await mkdtemp(join(tmpdir(), 'slidefly-uninstall-cmd-'));
+    tempHome = await mkdtemp(join(tmpdir(), 'slidesfly-uninstall-cmd-'));
     process.env.HOME = tempHome;
-    process.env.SLIDEFLY_CONFIG_PATH = join(tempHome, '.slidefly', 'config.json');
+    process.env.SLIDESFLY_CONFIG_PATH = join(tempHome, '.slidesfly', 'config.json');
     await mkdir(join(tempHome, '.claude', 'skills'), { recursive: true });
     await mkdir(join(tempHome, '.cursor', 'rules'), { recursive: true });
     await installSkill({ target: 'all', home: tempHome, force: true });
@@ -44,9 +44,9 @@ describe('runUninstall', () => {
     });
     process.env.HOME = originalHome;
     if (originalConfigEnv === undefined) {
-      process.env.SLIDEFLY_CONFIG_PATH = undefined;
+      process.env.SLIDESFLY_CONFIG_PATH = undefined;
     } else {
-      process.env.SLIDEFLY_CONFIG_PATH = originalConfigEnv;
+      process.env.SLIDESFLY_CONFIG_PATH = originalConfigEnv;
     }
     vi.restoreAllMocks();
     await rm(tempHome, { recursive: true, force: true });
@@ -60,7 +60,7 @@ describe('runUninstall', () => {
     expect(parsed.ok).toBe(true);
     expect(parsed.data.removed.length).toBeGreaterThan(0);
 
-    await expect(readFile(join(tempHome, '.slidefly', 'config.json'), 'utf8')).resolves.toContain(
+    await expect(readFile(join(tempHome, '.slidesfly', 'config.json'), 'utf8')).resolves.toContain(
       'anon_decks',
     );
   });
